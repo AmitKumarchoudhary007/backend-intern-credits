@@ -1,0 +1,50 @@
+{
+    "info": { "name": "LawVriksh Credits", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+    "variable": [{"key":"base_url","value":"http://localhost:8001"},{"key":"token","value":""}],
+    "item":[
+      {
+        "name":"Get Credits",
+        "request":{
+          "method":"GET",
+          "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+          "url":{"raw":"{{base_url}}/api/credits/1","host":["{{base_url}}"],"path":["api","credits","1"]}
+        }
+      },
+      {
+        "name":"Add Credits",
+        "request":{
+          "method":"POST",
+          "header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+          "body":{"mode":"raw","raw":"{ \"amount\": 10 }"},
+          "url":{"raw":"{{base_url}}/api/credits/1/add","host":["{{base_url}}"],"path":["api","credits","1","add"]}
+        }
+      },
+      {
+        "name":"Deduct Credits",
+        "request":{
+          "method":"POST",
+          "header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+          "body":{"mode":"raw","raw":"{ \"amount\": 3 }"},
+          "url":{"raw":"{{base_url}}/api/credits/1/deduct","host":["{{base_url}}"],"path":["api","credits","1","deduct"]}
+        }
+      },
+      {
+        "name":"Reset Credits (admin)",
+        "request":{
+          "method":"PATCH",
+          "header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+          "url":{"raw":"{{base_url}}/api/credits/1/reset","host":["{{base_url}}"],"path":["api","credits","1","reset"]}
+        }
+      },
+      {
+        "name":"Apply Schema (admin)",
+        "request":{
+          "method":"POST",
+          "header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],
+          "body":{"mode":"raw","raw":"{ \"sql\": \"ALTER TABLE credits ADD COLUMN reason VARCHAR(255);\" }"},
+          "url":{"raw":"{{base_url}}/api/schema/apply","host":["{{base_url}}"],"path":["api","schema","apply"]}
+        }
+      }
+    ]
+  }
+  
